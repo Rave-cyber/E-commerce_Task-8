@@ -16,31 +16,33 @@ class Product {
 
 final List<Product> products = [
   Product(
-    name: 'Nike Air Max 200',
-    price: '180.0',
+    name: 'Green sneakers',
+    price: '500.0',
     status: 'Trending Now',
-    image: 'assets/shoes1-removebg-preview.png',
+    image: 'assets/istockphoto-1430275451-612x612.jpg',
     category: 'Sneakers',
   ),
   Product(
-    name: 'Nike Originals',
-    price: '120.0',
+    name: 'Green Running Shoes',
+    price: '300.0',
     status: 'Out of Stock',
-    image: 'assets/shoes2-removebg-preview.png',
+    image:
+        'assets/pngtree-green-running-shoes-perfect-for-a-morning-jog-png-image_19008284.png',
     category: 'Sneakers',
   ),
   Product(
-    name: 'Adidas Hoodie Jacket',
-    price: '90.0',
+    name: 'LV Varsity Jacket Green',
+    price: '10000.0',
     status: 'Trending Now',
-    image: 'assets/jacket1-removebg-preview.png',
+    image:
+        'assets/https___images.stockx.com_images_Louis-Vuitton-Varsity-Leather-Jacket-Green.jpg',
     category: 'Jackets',
   ),
   Product(
-    name: 'Leather Jacket',
-    price: '130.0',
+    name: 'Leather Jacket Green',
+    price: '200.0',
     status: 'Out of Stock',
-    image: 'assets/jacket2-removebg-preview.png',
+    image: 'assets/gingersnaps-8100-1560163-1.webp',
     category: 'Jackets',
   ),
 ];

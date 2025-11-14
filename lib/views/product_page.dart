@@ -17,7 +17,7 @@ class _ProductPageState extends State<ProductPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("ADAYA TASK 8 - E-Commerce App"),
+        title: const Text("Canedo - E-Commerce App"),
         centerTitle: true,
         backgroundColor: Colors.lightBlue,
       ),
@@ -45,7 +45,6 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  // 🏠 Home View
   Widget _buildHome() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,7 +68,6 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  // 🧥 Product Grid
   Widget _buildProductGrid() {
     List<Product> displayProducts;
 
@@ -100,7 +98,6 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  // 🏷️ Category Button
   Widget _categoryButton(String title, int index) {
     return ElevatedButton(
       onPressed: () => setState(() => selectedIndex = index),
@@ -113,7 +110,6 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  // ❤️ Favorites Page
   Widget _buildFavorites() {
     if (favoriteProducts.isEmpty) {
       return const Center(child: Text("No favorite products yet."));
@@ -134,7 +130,7 @@ class _ProductPageState extends State<ProductPage> {
     );
   }
 
-  // 🛍️ Product Card
+  // PRODUCT CARD (FULL UPDATED)
   Widget _buildProductCard(Product product) {
     final isFavorited = favoriteProducts.contains(product);
 
@@ -146,6 +142,7 @@ class _ProductPageState extends State<ProductPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Favorite Button
             Align(
               alignment: Alignment.topRight,
               child: IconButton(
@@ -164,13 +161,34 @@ class _ProductPageState extends State<ProductPage> {
                 },
               ),
             ),
-            Expanded(child: Image.asset(product.image, fit: BoxFit.contain)),
+
+            // PRODUCT IMAGE (FULL FIX)
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  image: DecorationImage(
+                    image: AssetImage(product.image),
+                    fit: BoxFit.cover, // fills the card
+                  ),
+                ),
+              ),
+            ),
+
             const SizedBox(height: 8),
+
+            // PRODUCT NAME
             Text(
               product.name,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            Text(product.status),
+
+            // PRODUCT STATUS
+            Text(product.status, style: const TextStyle(color: Colors.grey)),
+
+            // PRICE
             Text(
               "\$${product.price}",
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
