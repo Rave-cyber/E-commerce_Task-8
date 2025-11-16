@@ -12,6 +12,17 @@ class Product {
     required this.image,
     required this.category,
   });
+
+  // Override equality operators for Set operations
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Product &&
+          runtimeType == other.runtimeType &&
+          name == other.name;
+
+  @override
+  int get hashCode => name.hashCode;
 }
 
 final List<Product> products = [
